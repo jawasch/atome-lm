@@ -1,6 +1,6 @@
-# Overlay for the WROOM build — 944K model at seq=32 in internal SRAM, NO PSRAM.
+# Overlay for the WROOM build — 944K model at seq=24 in internal SRAM, NO PSRAM.
 # We run fully offline, so disable the radios to free ~50KB+ of internal DRAM
-# for the ~209KB inference state.
+# for the ~159KB inference state.
 CONFIG_ESP_WIFI_ENABLED=n
 CONFIG_BT_ENABLED=n
 # Keep the main task stack lean; the big state is heap-allocated, not on stack.

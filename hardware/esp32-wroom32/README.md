@@ -31,7 +31,20 @@ python3 -m serial.tools.miniterm /dev/ttyUSB0 115200      # press the board's EN
 ```
 Check the binary against `SHA256SUMS` in the Release first.
 
-## Build from source
+## Build from source — PlatformIO (easier, no manual IDF install)
+[PlatformIO](https://platformio.org) downloads ESP-IDF automatically (~400 MB,
+one-time). Run from `firmware/`:
+```bash
+pip install platformio
+cd firmware
+pio run -t upload          # build + flash  (wroom profile, NodeMCU-32)
+pio device monitor         # serial @ 115200 baud  (Ctrl-] to exit)
+```
+The `nodemcu32-wroom` env targets the **NodeMCU-32 (AI-Thinker, ESP32-WROOM-32)**
+with the 944K model at seq=24 (internal SRAM, no PSRAM required). A `nodemcu32-toy`
+env is also available for fast iteration with the tiny 20KB checkpoint.
+
+## Build from source — ESP-IDF (manual)
 Needs ESP-IDF v5.3. `atome.sh` wraps detect → build → flash → monitor and can flash
 with plain `esptool` (no IDF on the flashing host):
 ```bash

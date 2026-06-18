@@ -29,6 +29,11 @@ c_engine/targets/*/firmware.elf
 c_engine/targets/*/firmware.map
 c_engine/targets/*/*.o
 
+# ESP32 firmware — generated blobs and build state
+hardware/esp32-wroom32/firmware/main/model.atome
+hardware/esp32-wroom32/firmware/.pio/
+hardware/esp32-wroom32/.atome_state
+
 # Distribution kit zips and source tarballs
 atome-research-kit-*.zip
 atomelm-site.zip

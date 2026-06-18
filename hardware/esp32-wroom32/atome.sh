@@ -134,7 +134,7 @@ cmd_analyze() {
   say "Three build profiles (engine is compile-time-sized, so one binary = one model):"
   printf "  %-7s %-26s %-12s %s\n" PROFILE OUTPUT "RAM(state)" REQUIRES
   printf "  %-7s %-26s %-12s %s\n" "full"  "coherent, full context"  "~811 KB" "PSRAM"
-  printf "  %-7s %-26s %-12s %s\n" "wroom" "coherent, short context" "~209 KB" "any ESP32 (internal SRAM)"
+  printf "  %-7s %-26s %-12s %s\n" "wroom" "coherent, short context" "~159 KB" "any ESP32 (internal SRAM)"
   printf "  %-7s %-26s %-12s %s\n" "toy"   "gibberish (just a demo)" "~103 KB" "any ESP32"
   say ""
   case "$TARGET" in
@@ -143,7 +143,7 @@ cmd_analyze() {
       say  "  -> ./atome.sh build full  && ./atome.sh flash && ./atome.sh monitor"
       say  "  If boot log says 'PSRAM: NONE':  ./atome.sh build wroom" ;;
     esp32) RECO=wroom
-      ok "Recommended: 'wroom' (944K weights, seq=32, internal SRAM) — coherent SHORT output, no PSRAM needed."
+      ok "Recommended: 'wroom' (944K weights, seq=24, internal SRAM) — coherent SHORT output, no PSRAM needed."
       warn "Classic ESP32/WROOM has no PSRAM, so 'full' (811KB) won't fit; 'wroom' (209KB) does."
       say  "  -> ./atome.sh build wroom  && ./atome.sh flash && ./atome.sh monitor"
       say  "  (If you actually have a WROVER w/ PSRAM, use 'full' instead.)" ;;
