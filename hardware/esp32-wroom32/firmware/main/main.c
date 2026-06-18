@@ -49,12 +49,12 @@ extern const uint8_t model_end[]   asm("_binary_model_atome_end");
 static atome_model_t  model;
 static atome_state_t *state;          /* allocated in PSRAM */
 
-/* Short prompts: leave maximum budget for generation within the seq window
- * (the wroom profile is only seq=24, so prompt+output must fit in 24 bytes). */
+/* HA benchmark prompts — each triggers a known canonical command.
+ * (wroom profile is seq=24: prompt + generated output must fit in 24 bytes) */
 static const char *PROMPTS[] = {
-    "Once",
-    "The dog",
-    "A girl",
+    "wz licht an:",   /* expected: l_wz=1 */
+    "fan aus:",        /* expected: f=0    */
+    "heiz 22:",        /* expected: h=22   */
 };
 
 /* ---- printable byte helper -------------------------------------- */
@@ -130,7 +130,9 @@ static int alloc_state(void) {
     state = heap_caps_malloc(sizeof(atome_state_t), MALLOC_CAP_SPIRAM);
     if (state) { printf("[state] %u KB in PSRAM\n",
                         (unsigned)(sizeof(atome_state_t) / 1024)); return 0; }
-    state = heap_caps_malloc(sizeof(atome_state_t), MALLOC_CAP_INTERNAL);
+    /* MALLOC_CAP_8BIT excludes pure IRAM; float load/store to IRAM causes
+     * LoadStoreError (EXCCAUSE=3) on Xtensa LX6 — use DRAM or D/IRAM only. */
+    state = heap_caps_malloc(sizeof(atome_state_t), MALLOC_CAP_8BIT);
     if (state) { printf("[state] %u KB in internal SRAM\n",
                         (unsigned)(sizeof(atome_state_t) / 1024)); return 0; }
 

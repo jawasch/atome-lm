@@ -31,6 +31,7 @@ c_engine/targets/*/*.o
 
 # ESP32 firmware — generated blobs and build state
 hardware/esp32-wroom32/firmware/main/model.atome
+hardware/esp32-wroom32/firmware/main/model.atome.S
 hardware/esp32-wroom32/firmware/.pio/
 hardware/esp32-wroom32/.atome_state
 
